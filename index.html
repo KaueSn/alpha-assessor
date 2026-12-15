@@ -1,76 +1,829 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alpha Assessor — Rumo à Referência Global</title>
-<meta name="description" content="Painel pessoal: virar o melhor assessor de investimentos do país e depois referência global.">
+<meta name="description" content="Painel pessoal de evolução em assessoria de investimentos: 70 vagas, ticket médio, estudo, network e confiança. Sem promessa de rentabilidade.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
 <style>
-:root{--bg:#0b0e13;--card:#141a22;--card2:#1a222d;--txt:#eef2f6;--mut:#9fb0c0;--acc:#f5c518;--acc2:#2ecc71;--line:#26313e}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;padding:20px 16px 60px}
-.wrap{max-width:980px;margin:0 auto}header{text-align:center;padding:28px 0 8px}
-h1{font-size:clamp(28px,6vw,44px)}h1 .a{color:var(--acc)}.sub{color:var(--mut);margin-top:8px}
-.count{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
-.cd{background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
-.cd .n{font-size:44px;font-weight:800;color:var(--acc)}.cd .l{color:var(--mut);font-size:14px;margin-top:4px}
-h2{font-size:22px;margin:34px 0 14px}.phases{display:grid;gap:12px}
-.phase{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:14px;padding:16px 18px;display:flex;gap:14px}
-.phase .num{font-size:26px;font-weight:800;color:var(--acc);min-width:36px}.phase p{color:var(--mut);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-label{display:block;color:var(--mut);font-size:13px;margin:10px 0 4px}
-input[type=number],input[type=text]{width:100%;background:#0e1319;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 12px;font-size:16px}
-.mission{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
-.mission input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc2)}
-.mission.done span{text-decoration:line-through;color:var(--mut)}
-.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.site{display:block;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--txt);text-decoration:none;font-weight:700}
-.site small{display:block;color:var(--mut);font-weight:400;margin-top:4px}.site:hover{border-color:var(--acc)}
-footer{text-align:center;color:var(--mut);font-size:13px;margin-top:44px}
-.bar{height:10px;background:#0e1319;border-radius:99px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width .4s}
-</style></head><body><div class="wrap">
-<header><h1>📈 <span class="a">Alpha Assessor</span></h1>
-<p class="sub">Rumo à Referência Global — primeiro o melhor assessor do país, depois referência no mundo.</p></header>
-<section class="count">
-<div class="cd"><div class="n" id="dProva">–</div><div class="l">dias para a prova C-Pro R<br>21/12/2026</div></div>
-<div class="cd"><div class="n" id="dEqI">–</div><div class="l">dias para a entrada na EQI<br>11/01/2027</div></div>
-<div class="cd"><div class="n" id="xp">0%</div><div class="l">missões concluídas<div class="bar"><i id="bar"></i></div></div></div>
+:root{--bg:#0a0d12;--card:#121822;--card2:#182130;--txt:#eef2f7;--mut:#a7b6c6;--acc:#f5c518;--grn:#35d07f;--red:#ff6b6b;--blu:#5aa9ff;--line:#26344a;--rad:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 500px at 50% -100px,#1c2a44 0,var(--bg) 60%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;padding:0 14px 70px}
+.wrap{max-width:1020px;margin:0 auto}
+header{text-align:center;padding:34px 0 6px}
+.badge{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:4px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(30px,6.5vw,50px);line-height:1.12;margin-top:14px}
+h1 .a{color:var(--acc)}
+.guia{font-size:clamp(17px,3.4vw,23px);font-weight:700;margin-top:14px}
+.sub{color:var(--mut);max-width:680px;margin:10px auto 0;font-size:15px}
+.count{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin:26px 0 8px}
+.cd{background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--rad);padding:20px;text-align:center}
+.cd .n{font-size:46px;font-weight:800;color:var(--acc);line-height:1}
+.cd .l{color:var(--mut);font-size:14px;margin-top:8px}
+.cd .d{font-size:13px;color:var(--txt);opacity:.85}
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(10,13,18,.94);backdrop-filter:blur(8px);display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:18px -2px 6px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer}
+nav.tabs button.on{background:var(--acc);color:#141414;border-color:var(--acc)}
+section.tab{display:none;padding-top:10px}
+section.tab.on{display:block}
+h2{font-size:24px;margin:30px 0 6px}
+h3{font-size:18px;margin:22px 0 8px}
+.lead{color:var(--mut);margin-bottom:16px;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px}
+.card h3{margin-top:0}
+.card p,.card li{color:var(--mut);font-size:14.5px}
+ul{padding-left:19px}li{margin:5px 0}
+b,strong{color:var(--txt)}
+a{color:var(--blu);text-decoration:none}a:hover{text-decoration:underline}
+.num{font-size:26px;font-weight:800;color:var(--acc)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 9px;margin-bottom:8px}
+.tag.of{background:#12351f;color:#7fe6ab}.tag.bm{background:#2c2a10;color:#ffe27a}.tag.rec{background:#152c4d;color:#9ecbff}.tag.warn{background:#3d1717;color:#ffb1b1}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px 18px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--acc);font-weight:800}
+details[open] summary::after{content:"－"}
+details .body{margin-top:12px;color:var(--mut);font-size:14.5px}
+details .body p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--acc);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+td{color:var(--mut)}td b{color:var(--txt)}
+.tbl{overflow-x:auto}
+.chk{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:8px 0;cursor:pointer;font-size:14.5px;color:var(--mut)}
+.chk input{width:19px;height:19px;flex:0 0 auto;margin-top:2px;accent-color:var(--acc)}
+.chk.done{opacity:.62}.chk.done span{text-decoration:line-through}
+label.f{display:block;color:var(--mut);font-size:13px;margin:12px 0 4px}
+input[type=number],input[type=text]{width:100%;background:#0c1119;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px 12px;font-size:16px}
+.out{font-size:21px;font-weight:800;color:var(--grn)}
+.alert{display:none;background:#3d1717;border:1px solid var(--red);color:#ffd7d7;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
+.bar{height:14px;background:#0c1119;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--grn));transition:width .4s}
+.phase{border-left:5px solid var(--acc)}
+.phase .when{color:var(--acc);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.07em}
+.src{font-size:13px;color:var(--mut);margin-top:10px}
+.callout{border:1px solid var(--acc);background:#1d1a0c;border-radius:var(--rad);padding:18px;margin:16px 0}
+.callout p{color:#e8dfba;font-size:15px}
+.danger{border-color:var(--red);background:#221114}.danger p{color:#f3caca}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:44px;line-height:1.7}
+.site{display:block;text-decoration:none}
+.site:hover{border-color:var(--acc)}
+nav.tabs button:hover{border-color:var(--acc);color:var(--txt)}
+nav.tabs button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chk:hover{border-color:var(--acc)}
+.card.site:hover{transform:translateY(-2px)}
+.card.site{transition:transform .15s,border-color .15s}
+details summary:hover{color:var(--acc)}
+@media(max-width:560px){body{padding:0 10px 60px}.card,details{padding:15px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">Assessoria de investimentos</span>
+  <h1><span class="a">Alpha Assessor</span><br>Rumo à Referência Global</h1>
+  <p class="guia">70 vagas. Cada cliente precisa valer a vaga.</p>
+  <p class="sub">Painel pessoal de evolução: virar o melhor assessor de investimentos do Brasil e, depois, referência global — com técnica, captação ética, confiança e saúde. Sem promessa de rentabilidade, sem número inventado: as métricas começam zeradas e são preenchidas com a realidade.</p>
+  <div class="count">
+    <div class="cd"><div class="n" id="cdCpro">–</div><div class="l">dias para a prova C-Pro R</div><div class="d">21/12/2026 · CPA já aprovada</div></div>
+    <div class="cd"><div class="n" id="cdEqi">–</div><div class="l">dias para a entrada na EQI</div><div class="d">11/01/2027 · Assessor I, São Paulo</div></div>
+    <div class="cd"><div class="n">1<span style="font-size:24px;color:var(--mut)">/5</span></div><div class="l">fase atual — Fundação</div><div class="d" id="progTxt">0% das missões concluídas</div></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="hoje" class="on">🏠 Hoje</button>
+  <button data-tab="fases">🗺️ Fases &amp; Números</button>
+  <button data-tab="estudo">📚 Estudo</button>
+  <button data-tab="pessoas">🤝 Pessoas &amp; Confiança</button>
+  <button data-tab="rotina">🌙 Rotina</button>
+  <button data-tab="sites">🔗 Meus Sites</button>
+</nav>
+
+<!-- ============ HOJE ============ -->
+<section class="tab on" id="tab-hoje">
+  <h2>As 10 alavancas</h2>
+  <p class="lead">O resumo do estudo completo: o que mais importa para ser o melhor do país e depois referência global. Detalhe e fontes na aba Estudo.</p>
+  <div class="grid">
+    <div class="card"><div class="num">1</div><h3>Compliance é ativo</h3><p>Senha de cliente, promessa de rentabilidade ou análise sem credenciamento encerra a carreira antes de ela começar. A regra protege a reputação que capta.</p></div>
+    <div class="card"><div class="num">2</div><h3>Valor é comportamento + plano</h3><p>Não é “call”. Vanguard e Morningstar apontam behavioral coaching e planejamento como o maior valor do assessor — modelos hipotéticos, nunca promessa de venda.</p></div>
+    <div class="card"><div class="num">3</div><h3>70 vagas, ticket subindo</h3><p>Com teto de 70 clientes, qualidade vence volume: qualificar por patrimônio total, potencial de aporte e share of wallet. Ticket médio é a métrica central.</p></div>
+    <div class="card"><div class="num">4</div><h3>Nicho claro e referível</h3><p>Cliente indica quem sabe descrever em uma frase. Persona, proposta de valor e plano escrito captam mais que prospecção genérica.</p></div>
+    <div class="card"><div class="num">5</div><h3>Processo repetível</h3><p>Descoberta → plano/IPS → implementação adequada → revisão → comunicação em crise. É isso que sustenta retenção e expansão sem empurrar produto.</p></div>
+    <div class="card"><div class="num">6</div><h3>Captação ética diária</h3><p>Blocos curtos todo dia, indicação e centros de influência, conteúdo com compliance. Nunca pagar terceiro não credenciado, nunca aliciar base alheia.</p></div>
+    <div class="card"><div class="num">7</div><h3>Certificação na ordem certa</h3><p>ANCORD → C-Pro R → C-Pro I → CFP® → CFA/CAIA só se a função pedir. Colecionar selo sem uso rouba tempo de captação.</p></div>
+    <div class="card"><div class="num">8</div><h3>Transparência de remuneração</h3><p>Desde a Res. CVM 179 o cliente vê quanto a casa e o assessor ganham. Quem explica antes, ganha confiança; quem esconde, perde na primeira crise.</p></div>
+    <div class="card"><div class="num">9</div><h3>Confiança como pessoa</h3><p>Capacidade + benevolência + integridade, evidenciadas repetidamente. Presença nos mesmos ambientes, ajuda antes de pedir, palavra cumprida.</p></div>
+    <div class="card"><div class="num">10</div><h3>Saúde é estratégia</h3><p>Ambição sem autodestruição: sono regulável pelo objetivo, deslocando o horário sem cortar horas. Reputação rende juros compostos por décadas.</p></div>
+  </div>
+
+  <div class="callout"><p><b>Definição de “melhor”:</b> não é só AuC. É cliente com plano financiado e risco adequado, retenção alta, captação líquida consistente, NPS e indicações, técnica em dia, zero ocorrência grave de compliance, autoridade e liderança. AuC é consequência tardia.</p></div>
+
+  <h2>Onde estou</h2>
+  <div class="grid2">
+    <div class="card"><span class="tag rec">Ponto de partida</span><p><b>CPA aprovada.</b> Prova C-Pro R em 21/12/2026. Entrada na EQI São Paulo como Assessor I em 11/01/2027. Experiência anterior em escritório XP: SDR, assessor e mesa operacional. Nenhuma carteira é presumida aqui — os números começam do zero.</p></div>
+    <div class="card"><span class="tag warn">Prioridade zero</span><p><b>Credenciamento ANCORD:</b> o registro consta ativo sem vínculo. A missão é confirmar e ativar o vínculo com a EQI na entrada e acompanhar o PEC (20 pts/ano até 30/11/2027) no Farol da ANCORD, conferindo a regra oficial vigente. CPA e C-Pro R não substituem o credenciamento.</p></div>
+  </div>
 </section>
-<h2>🗺️ As 5 fases</h2><section class="phases" id="phases"></section>
-<h2>🎯 Missões</h2><section class="card" id="missions"></section>
-<h2>📊 Minhas métricas <small style="color:var(--mut);font-size:13px">(editável, salva neste navegador)</small></h2>
-<section class="grid">
-<div class="card"><h3>Carteira</h3><label>Clientes ativos</label><input type="number" min="0" data-k="clientes">
-<label>AuC (R$)</label><input type="number" min="0" data-k="auc"><label>Captação do mês (R$)</label><input type="number" min="0" data-k="captacao"></div>
-<div class="card"><h3>Atividade comercial</h3><label>Reuniões na semana</label><input type="number" min="0" data-k="reunioes">
-<label>Novos contatos na semana</label><input type="number" min="0" data-k="contatos"><label>Indicações recebidas no mês</label><input type="number" min="0" data-k="indicacoes"></div>
-<div class="card"><h3>Estudos e reputação</h3><label>Horas de estudo na semana</label><input type="number" min="0" data-k="estudo">
-<label>Certificações</label><input type="text" data-k="certs" placeholder="Ex.: CPA, C-Pro R">
-<label>Meta do trimestre</label><input type="text" data-k="meta" placeholder="Escreva sua meta"></div>
+
+<!-- ============ FASES & NÚMEROS ============ -->
+<section class="tab" id="tab-fases">
+  <h2>As 5 fases</h2>
+  <p class="lead">Avanço por critério, não por aniversário. Horizontes e metas numéricas são referências ajustáveis para calibrar com a gestão da casa — não são promessa nem dado interno da EQI. Marque as missões: ficam salvas neste navegador.</p>
+  <div class="bar"><i id="progBar"></i></div>
+  <p class="src" id="progTxt2">0 de 0 missões concluídas</p>
+
+  <div class="card phase" style="margin-top:16px"><div class="when">Fase 1 · 2027 · Ano 1</div><h3>Fundação</h3>
+    <p>Credenciamento ativo, C-Pro R, dominar produto, processo e compliance da casa, 200 nomes mapeados, CRM impecável, inglês diário.</p>
+    <p style="margin-top:8px"><b>Critérios de avanço:</b> zero ocorrência de compliance · suitability 100% em dia · funil medido semanalmente · primeiros clientes atendidos com NPS coletado · sono e saúde intactos.</p>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f1-cpro"><span>Passar na C-Pro R (21/12/2026)</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f1-eqi"><span>Entrar na EQI e ativar o vínculo do credenciamento ANCORD (11/01/2027)</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f1-pec"><span>Conferir o PEC no Farol ANCORD e pontuar no ano (20 pts/ano até 30/11/2027)</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f1-200"><span>Mapear 200 nomes da rede pessoal, sem pitch agressivo</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f1-crm"><span>CRM impecável desde o dia 1: nenhum cliente só na cabeça ou no WhatsApp</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f1-ingles"><span>Inglês diário curto, sem falhar (20–30 min)</span></label>
+  </div>
+
+  <div class="card phase" style="margin-top:14px"><div class="when">Fase 2 · 2028–2029</div><h3>Assessor confiável</h3>
+    <p>C-Pro I, nicho validado, IPS em todos os clientes relevantes, cadência de revisão e roteiro de crise testado. Ticket mínimo de entrada sobe: cada vaga vale mais.</p>
+    <p style="margin-top:8px"><b>Critérios:</b> retenção ≥90% a.a. na base própria · captação líquida positiva consistente · indicações ≥30% dos novos clientes · estudo CFP® em andamento.</p>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f2-cproi"><span>Concluir a C-Pro I (técnica de produtos e carteiras)</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f2-nicho"><span>Validar o nicho: 30 conversas de descoberta, 10 propostas, conversão e ticket medidos</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f2-ips"><span>IPS escrito e assinado para cada cliente relevante</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f2-crise"><span>Roteiro de comunicação em crise pronto antes da crise</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f2-grad"><span>Graduação em andamento/concluída (destrava CFP® e MBA)</span></label>
+  </div>
+
+  <div class="card phase" style="margin-top:14px"><div class="when">Fase 3 · 2030–2032</div><h3>Máquina de captação</h3>
+    <p>CFP® concluído (exame + plano + experiência), centros de influência ativos, conteúdo semanal com compliance, primeiro apoio operacional. As 70 vagas começam a ficar escassas: seletividade sobe.</p>
+    <p style="margin-top:8px"><b>Critérios:</b> indicações + parcerias ≥50% da captação · ticket médio em trajetória de elite local · processo documentado que outra pessoa executa.</p>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f3-cfp"><span>Obter o CFP® (Planejar): exame, plano financeiro e experiência</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f3-centros"><span>Centros de influência ativos: contador, advogado, seguros, imobiliária de alto padrão</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f3-conteudo"><span>Conteúdo semanal útil, sempre aprovado pelo compliance</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f3-apoio"><span>Primeiro apoio operacional contratado e playbooks escritos</span></label>
+  </div>
+
+  <div class="card phase" style="margin-top:14px"><div class="when">Fase 4 · 2033–2036</div><h3>Elite nacional</h3>
+    <p>Liderança de equipe ou segmento, especialização profunda do nicho, ensino público, decisão informada sobre sociedade, consultoria ou gestão — com orientação jurídica e de compliance.</p>
+    <p style="margin-top:8px"><b>Critérios:</b> retenção aproximando o benchmark internacional (97% a.a. em RIAs dos EUA, Schwab) · equipe formada · autoridade reconhecida fora da casa · economia da carteira sustentável sem depender de campanha.</p>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f4-equipe"><span>Formar e mentorar outros assessores</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f4-ensino"><span>Ensino público regular: palestra, aula ou série de conteúdo de referência</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f4-sociedade"><span>Decidir, com due diligence, sobre sociedade/consultoria/gestão</span></label>
+  </div>
+
+  <div class="card phase" style="margin-top:14px"><div class="when">Fase 5 · 2037+</div><h3>Referência global</h3>
+    <p>Inglês fluente de trabalho, conteúdo e palestras internacionais, rede FPSB/CFA, método publicado, mentoria da nova geração. Referência global nasce de método documentado, não de AuC local.</p>
+    <p style="margin-top:8px"><b>Critérios:</b> convites e citações internacionais · clientes e parcerias cross-border dentro da lei · legado institucional além da própria carteira.</p>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f5-ingles"><span>Publicar e palestrar em inglês</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f5-metodo"><span>Método documentado e publicado, replicável por outros</span></label>
+    <label class="chk"><input type="checkbox" class="mission" data-check="f5-rede"><span>Rede internacional ativa: FPSB/Planejar, CFA Society, FPA</span></label>
+  </div>
+
+  <h2>Calculadora das 70 vagas</h2>
+  <p class="lead">A matemática do teto: com 70 clientes, quem manda é o ticket médio. Escada de referência — meta ajustável, não promessa.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="tbl"><table>
+        <tr><th>Ticket médio</th><th>70 clientes = AuC</th></tr>
+        <tr><td>R$ 500 mil</td><td><b>R$ 35 milhões</b></td></tr>
+        <tr><td>R$ 1 milhão</td><td><b>R$ 70 milhões</b></td></tr>
+        <tr><td>R$ 2 milhões</td><td><b>R$ 140 milhões</b></td></tr>
+        <tr><td>R$ 5 milhões</td><td><b>R$ 350 milhões</b></td></tr>
+        <tr><td>R$ 10 milhões</td><td><b>R$ 700 milhões</b></td></tr>
+      </table></div>
+      <p class="src">Benchmark de contexto: canal B2B PF com ~R$ 1,02 trilhão e 16.792 assessores ≈ R$ 61 mi por assessor (AAWZ, consultoria privada, média distorcida pela concentração — não é meta de ano 1).</p>
+    </div>
+    <div class="card">
+      <h3>Ticket alvo</h3>
+      <label class="f" for="ticketAlvo">Ticket médio alvo por cliente (R$) — exemplo editável</label>
+      <input type="number" id="ticketAlvo" min="0" step="50000" value="1000000" data-save="ticketAlvo">
+      <label class="f">AuC com as 70 vagas cheias</label>
+      <div class="out" id="aucAlvo">R$ 70 milhões</div>
+      <label class="f" for="aucMeta">Meta de AuC (R$) — opcional</label>
+      <input type="number" id="aucMeta" min="0" step="1000000" placeholder="Ex.: 140000000" data-save="aucMeta">
+      <p style="margin-top:10px;color:var(--mut);font-size:14.5px" id="faltamTxt">Preencha a meta para ver quantos clientes nesse ticket ela exige.</p>
+    </div>
+  </div>
+
+  <h2>Minhas métricas</h2>
+  <p class="lead">Editáveis e salvas neste navegador. Começam zeradas: nenhum número de carteira inventado. Atualize com a realidade, uma vez por mês.</p>
+  <div class="grid">
+    <div class="card"><h3>Carteira — as 70 vagas</h3>
+      <label class="f" for="mClientes">Clientes ativos (máx. 70)</label>
+      <input type="number" id="mClientes" min="0" placeholder="0" data-save="mClientes">
+      <label class="f" for="mAuc">AuC total (R$)</label>
+      <input type="number" id="mAuc" min="0" placeholder="0" data-save="mAuc">
+      <label class="f">Vagas restantes</label><div class="out" id="vagasOut">70 de 70 livres</div>
+      <label class="f">Ticket médio (AuC ÷ clientes)</label><div class="out" id="ticketOut">—</div>
+      <div class="alert" id="alerta70">⚠️ Acima de 70 clientes: esse é o teto informado na EQI. O dado foi mantido — confira se é erro de digitação ou se a regra mudou.</div>
+    </div>
+    <div class="card"><h3>Captação e atividade</h3>
+      <label class="f" for="mCaptacao">Captação líquida do mês (R$)</label>
+      <input type="number" id="mCaptacao" placeholder="0" data-save="mCaptacao">
+      <label class="f" for="mReunioes">Reuniões na semana</label>
+      <input type="number" id="mReunioes" min="0" placeholder="0" data-save="mReunioes">
+      <label class="f" for="mIndicacoes">Indicações recebidas no mês</label>
+      <input type="number" id="mIndicacoes" min="0" placeholder="0" data-save="mIndicacoes">
+    </div>
+    <div class="card"><h3>Confiança e estudo</h3>
+      <label class="f" for="mNps">NPS atual (−100 a 100)</label>
+      <input type="number" id="mNps" min="-100" max="100" placeholder="—" data-save="mNps">
+      <label class="f" for="mEstudo">Horas de estudo na semana</label>
+      <input type="number" id="mEstudo" min="0" step="0.5" placeholder="0" data-save="mEstudo">
+      <label class="f" for="mCerts">Certificações ativas</label>
+      <input type="text" id="mCerts" placeholder="Ex.: CPA" data-save="mCerts">
+      <label class="f" for="mMeta">Meta do trimestre</label>
+      <input type="text" id="mMeta" placeholder="Escreva sua meta" data-save="mMeta">
+    </div>
+  </div>
+  <p class="src">Privacidade: estes números ficam só no seu navegador (localStorage). Nada é enviado para servidor nenhum.</p>
 </section>
-<h2>🔗 Meus sites</h2><section class="sites">
-<a class="site" href="https://kauesn.github.io/evolucao-estudos/">📚 NSL — Never Stop Learning<small>Estudos C-Pro R</small></a>
-<a class="site" href="https://kauesn.github.io/kaizen-level-up/">🎯 Kaizen Level-Up<small>Metas, finanças e recompensas</small></a>
-<a class="site" href="https://muse.ai/s/meus-sites-acesso-rapido-xjxc6xx9xomnozl/stlArFunmQuXe0J5k9unRfFitoAM6_WMMFezQJWTeEQ">🧭 Meus Sites<small>Acesso rápido a tudo</small></a>
+
+<!-- ============ ESTUDO ============ -->
+<section class="tab" id="tab-estudo">
+  <h2>Estudo completo</h2>
+  <p class="lead">Pesquisa com fontes primárias consultadas em 15/12/2026. <b>Fato oficial</b> = norma ou entidade reguladora/certificadora. <b>Benchmark</b> = estudo de mercado, com amostra e ressalva. <b>Recomendação</b> = inferência prática, não regra nem promessa. Custos e prazos mudam: confira o edital vigente antes de pagar qualquer prova.</p>
+
+  <details open>
+    <summary>Onde o assessor realmente gera valor</summary>
+    <div class="body">
+      <p><span class="tag bm">Benchmark</span> <b>Vanguard Advisor's Alpha:</b> boas práticas de wealth management somam potencial de cerca de 3% sobre uma experiência “média”, com <b>behavioral coaching</b> como maior módulo (150 bps na versão clássica; “até 200 bps ou mais” na atualização 2024/2025), além de implementação de baixo custo, rebalanceamento, asset location e estratégia de saque. Ressalvas: modelo hipotético de uma gestora de fundos de baixo custo, não é soma simples, não é retorno anual garantido e varia por cliente. Usar como mapa de prioridades — prometer isso ao cliente violaria as regras de publicidade.</p>
+      <p><span class="tag bm">Benchmark</span> <b>Morningstar Gamma</b> (Blanchett &amp; Kaplan, 2013): cinco decisões de planejamento modeladas geraram 22,6% mais renda de aposentadoria em equivalente de certeza, ou <b>+1,59% a.a.</b> equivalente, via Monte Carlo, para um aposentado hipotético. Os próprios autores alertam que o número é preciso demais para ser lido como garantia e pressupõe planejamento contínuo de verdade.</p>
+      <p><span class="tag rec">Ética</span> O código do CFP Board (EUA) impõe dever fiduciário: lealdade, cuidado e seguir instruções lícitas do cliente. No Brasil o assessor é preposto do intermediário, não fiduciário independente — mas adotar esse padrão como ética pessoal, dentro dos limites legais, separa planejador de confiança de vendedor de produto.</p>
+      <p><span class="tag bm">Benchmark</span> Por que clientes contratam: motivadores emocionais são a razão principal para 60% (síntese Kitces/Morningstar); 46% chegam por indicação de família, amigo, colega ou profissional. Confiança e clareza vencem performance prometida.</p>
+      <p class="src">Fontes: <a href="https://advisors.vanguard.com/content/dam/fas/pdfs/IARCQAA.pdf" target="_blank" rel="noreferrer">Vanguard Advisor's Alpha</a> · <a href="https://entrepreneur.purposefulsp.com/s/Morningstar-AlphaBetaGamma.pdf" target="_blank" rel="noreferrer">Morningstar Gamma</a> · <a href="https://www.kitces.com/blog/11-reasons-why-people-hire-advisors-financial-advice-value-prospects-communication-marketing/" target="_blank" rel="noreferrer">Kitces — razões para contratar</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Regras do jogo no Brasil (CVM, ANCORD, ANBIMA)</summary>
+    <div class="body">
+      <p><span class="tag of">Fato oficial</span> <b>Quem é o assessor — Res. CVM 178/2023:</b> pessoa natural ou jurídica registrada para atuar como <b>preposto de intermediário</b> (corretora/distribuidora/banco), sob responsabilidade dele. Pode ser não exclusivo se o contrato permitir. Atividades: prospecção e captação, recepção e transmissão de ordens, informações sobre produtos e serviços do intermediário. Recomendação é admitida dentro das regras de suitability. Credenciamento obrigatório por entidade autorizada pela CVM — na prática, a <b>ANCORD</b> — com exame de qualificação técnica e ética.</p>
+      <p><b>No seu caso:</b> o registro consta <b>ativo sem vínculo</b>. Missão: confirmar e ativar o vínculo com a EQI na entrada e acompanhar o PEC no Farol da ANCORD. CPA e C-Pro R <b>não</b> substituem o credenciamento.</p>
+      <p><span class="tag warn">Não pode</span></p>
+      <ul>
+        <li>Receber/entregar dinheiro ou ativos de clientes, ser procurador, usar senha do cliente.</li>
+        <li>Gestão discricionária, consultoria ou análise de valores mobiliários — nem de graça. São registros privativos: consultor (Res. CVM 19), gestor (Res. CVM 21), analista (Res. CVM 20, CNPI). Analista pessoa natural não pode manter registro de assessor.</li>
+        <li>Prometer rentabilidade, garantir resultado ou sugerir ausência de risco. O Código ANBIMA de Distribuição veda superlativos não comprovados e previsões sem base técnica.</li>
+        <li>Publicidade sem identificar os intermediários contratantes com destaque igual ao da própria marca, sem se identificar como preposto e sem informar a ouvidoria (art. 24). Conteúdo recomendando ativo específico pode ser enquadrado como análise — atividade vedada.</li>
+        <li>Pagar terceiro não credenciado para prospectar: prospecção é atividade privativa do credenciado.</li>
+      </ul>
+      <p><span class="tag of">Fato oficial</span> <b>Suitability — Res. CVM 30/2021:</b> não recomendar sem verificar adequação em três frentes: objetivos, situação financeira e conhecimento. Custos entram no dever. É vedado recomendar quando inadequado, sem informações ou com perfil desatualizado; se o cliente insistir, há procedimento formal de alerta/termo — nunca “jeitinho”.</p>
+      <p><span class="tag of">Fato oficial</span> <b>Remuneração transparente — Res. CVM 179/2023:</b> o cliente pode pedir a qualquer momento como o assessor é remunerado, com valores efetivamente praticados. Desde 01/11/2024 há extrato trimestral com o que o intermediário ganhou, incluindo a parcela do assessor. Recomendação: explique sua remuneração na primeira reunião, em reais e %, antes que o extrato explique por você.</p>
+      <p><span class="tag of">Fato oficial</span> <b>PEC ANCORD:</b> educação continuada é obrigatória e descumprir cancela o credenciamento. No seu acompanhamento: <b>20 pts/ano até 30/11/2027</b>, conferindo a regra oficial vigente no Farol da ANCORD (o estudo também encontrou a regra geral de ciclos de 60 meses/150 pontos — reconciliar com a fonte oficial, pontuar todo ano e nunca deixar para o fim do ciclo).</p>
+      <p><b>Riscos comuns:</b> senha/procuração “para agilizar”, recomendação fora do perfil, superlativo em rede social, análise disfarçada de conteúdo, esconder conflito/remuneração, usar base de casa anterior sem direito, operar conta própria em conflito, registrar ordem sem evidência, vender proteção/previdência sem habilitação quando exigida, cobrar fee de “consultoria” sem registro. Nada publica sem aprovação prévia do compliance da casa.</p>
+      <p class="src">Fontes: <a href="http://WWW.CVM.GOV.BR/legislacao/resolucoes/resol178.html" target="_blank" rel="noreferrer">CVM Res. 178</a> · <a href="https://conteudo.cvm.gov.br/export/sites/cvm/legislacao/resolucoes/anexos/001/resol030consolid.pdf" target="_blank" rel="noreferrer">CVM Res. 30 consolidada</a> · <a href="https://www.gov.br/cvm/pt-br/assuntos/noticias/2023/cvm-edita-marco-regulatorio-para-atividade-de-assessor-de-investimento" target="_blank" rel="noreferrer">CVM — marco do assessor (178/179)</a> · <a href="https://www.anbima.com.br/data/files/04/06/6F/76/8E3F3910B1DF0E39B82BA2A8/1.%20Codigo%20de%20Distribuicao_02_01_2025%20_publicar_.pdf" target="_blank" rel="noreferrer">ANBIMA — Código de Distribuição</a> · <a href="https://www.bsmsupervisao.com.br/documents/d/guest/14-2024-assessores-de-investimento" target="_blank" rel="noreferrer">BSM — norma de assessores</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Trilha de certificações — ordem certa</summary>
+    <div class="body">
+      <p><span class="tag of">Fato oficial</span> Em 2026 a ANBIMA descontinuou CPA-10/20 e CEA: agora é <b>CPA</b> (base, pré-requisito) → <b>C-Pro R</b> (relacionamento: indicar, prospectar, acompanhar, suitability) e/ou <b>C-Pro I</b> (investimento: técnica de produtos e carteiras). Atualização anual. A Res. CVM 250/2026 incluiu C-Pro R e C-Pro I entre os exames aceitos para registro de <b>consultor</b> (que também exige nível superior) — decisão de carreira para depois, com orientação jurídica/compliance.</p>
+      <div class="tbl"><table>
+        <tr><th>Certificação</th><th>Serve para</th><th>Quando</th></tr>
+        <tr><td><b>ANCORD</b></td><td>Obrigatória para atuar como assessor; manter PEC em dia</td><td><b>Já</b> — ativar vínculo EQI</td></tr>
+        <tr><td><b>CPA → C-Pro R</b></td><td>Relacionamento, indicação (40% da prova), carteira do cliente</td><td>Prova em 21/12/2026</td></tr>
+        <tr><td><b>C-Pro I</b></td><td>Técnica de produtos, previdência, alternativos/exterior</td><td>Ano 1–2, após a rotina estabilizar</td></tr>
+        <tr><td><b>Concluir a graduação</b></td><td>Destrava CFP® e MBA executivo</td><td>Missão de médio prazo, sem prazo inventado</td></tr>
+        <tr><td><b>CFP® Planejar/FPSB</b></td><td>Planejamento financeiro completo; distinção global. Exige nível superior, exame de 8 módulos/140 questões, plano financeiro integrado, 3 anos de experiência direta com PF e ética</td><td>Estudar anos 2–4; certificar quando a experiência fechar</td></tr>
+        <tr><td><b>CFA</b></td><td>Análise, valuation, gestão; passaporte técnico global. 3 níveis, ~300h/nível, custo em dólar</td><td>Só se mirar gestão/análise/wealth técnico; anos 4–8</td></tr>
+        <tr><td><b>CAIA / CGA / CGE</b></td><td>Alternativos / gestão discricionária</td><td>Só se a função pedir</td></tr>
+        <tr><td><b>CNPI</b></td><td>Analista que assina análise</td><td><b>Não</b> enquanto assessor: credenciamentos incompatíveis</td></tr>
+        <tr><td><b>Inglês</b></td><td>Clientes globais, CFA/CFP global, conteúdo internacional</td><td>Desde já, diário: B2 funcional → C1</td></tr>
+      </table></div>
+      <p><b>Custos e esforço de referência (tabelas de 2026, confirmar no edital vigente):</b> exame ANCORD citado a R$ 460; C-Pro R e C-Pro I a R$ 500 cada, com atualização anual; CFP® prova completa citada a R$ 1.774 e anuidade a R$ 965; CFA ~300h por nível, taxas dos 3 níveis na casa de US$ 3.520–4.570; CAIA ≥200h por nível. Inglês: 20–30 min por dia vencem imersão esporádica.</p>
+      <p><b>O que não fazer:</b> empilhar selo “para currículo” sem cliente; fazer CFA por status se o gargalo é captação; usar selo vencido em assinatura; anunciar certificação em curso como obtida. Cada certificação precisa responder: que cliente, que receita ou que risco ela destrava nos próximos 24 meses? Custos citados nos estudos são de tabelas de 2026 — confirme no edital vigente.</p>
+      <p class="src">Fontes: <a href="https://anbimaedu.com.br/certificacoes" target="_blank" rel="noreferrer">ANBIMA Edu — certificações</a> · <a href="https://concursosfcc.com.br/concursos/plane326/edital_exames_2026.pdf" target="_blank" rel="noreferrer">Edital CFP® 2026 (Planejar/FCC)</a> · <a href="https://www.cfainstitute.org/about/press-room/2024/pricing-changes-for-cfa-program" target="_blank" rel="noreferrer">CFA Institute — preços</a> · <a href="https://www.apimecbrasil.com.br/autorregulacao/manual-de-credenciamento-da-apimec/" target="_blank" rel="noreferrer">APIMEC — CNPI</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Currículo técnico marcável</summary>
+    <div class="body">
+      <p>Estudar mesmo sem prova. Marque o bloco quando conseguir <b>explicar e aplicar</b> com cliente, não só quando ler. Fica salvo neste navegador.</p>
+      <label class="chk"><input type="checkbox" data-check="tec-macro"><span><b>Macro aplicada</b> — Selic, IPCA, curva de juros, câmbio, fiscal; ler ata do Copom e Focus sem depender de manchete</span></label>
+      <label class="chk"><input type="checkbox" data-check="tec-rf"><span><b>Renda fixa e crédito</b> — duration, marcação a mercado, spread, rating, debênture incentivada, CRI/CRA, FGC e seus limites</span></label>
+      <label class="chk"><input type="checkbox" data-check="tec-fundos"><span><b>Fundos e multimercado</b> — Res. CVM 175, taxas, come-cotas, estratégias, due diligence de gestor</span></label>
+      <label class="chk"><input type="checkbox" data-check="tec-acoes"><span><b>Ações, FIIs, ETFs/BDRs</b> — valuation básico, governança, vacância, custos, tributação por veículo</span></label>
+      <label class="chk"><input type="checkbox" data-check="tec-deriv"><span><b>Derivativos e proteção</b> — opções como seguro, hedge de câmbio/juros, margem; proteção, não cassino</span></label>
+      <label class="chk"><input type="checkbox" data-check="tec-prev"><span><b>Previdência e seguros</b> — PGBL/VGBL, tabelas de IR, portabilidade, necessidade de cobertura</span></label>
+      <label class="chk"><input type="checkbox" data-check="tec-plano"><span><b>Planejamento completo</b> — fluxo de caixa, reserva, dívidas, objetivos, aposentadoria, plano em uma página</span></label>
+      <label class="chk"><input type="checkbox" data-check="tec-trib"><span><b>Tributação</b> — IR por veículo, isenções, compensação de prejuízos, Lei 14.754/2023 (exterior); saber o mapa e indicar especialista</span></label>
+      <label class="chk"><input type="checkbox" data-check="tec-sucessao"><span><b>Sucessão e proteção patrimonial</b> — inventário, testamento, doação, holding, usufruto; identificar e indicar advogado</span></label>
+      <label class="chk"><input type="checkbox" data-check="tec-credito"><span><b>Crédito e câmbio/offshore</b> — crédito com garantia, dolarização, conta no exterior, declarações, dentro da lei e do perímetro da casa</span></label>
+      <label class="chk"><input type="checkbox" data-check="tec-comport"><span><b>Finanças comportamentais</b> — vieses, conversa de crise, pré-compromisso por escrito (IPS)</span></label>
+      <p class="src">Fonte de apoio: <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14754.htm" target="_blank" rel="noreferrer">Lei 14.754/2023</a> · <a href="https://www.anbima.com.br/data/files/9B/82/78/94/12793910A5947839EA2BA2A8/Programa-Detalhado-C-Pro-I.pdf?pmp=TOP-LEX-LPG-X-BTINV-20260725-ORG-TOPLG0003-AS-X_LPV_N" target="_blank" rel="noreferrer">Programa detalhado C-Pro I (ANBIMA)</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Captação ética focada em ticket</summary>
+    <div class="body">
+      <p><span class="tag bm">Benchmark</span> <b>Mercado:</b> 26.679 assessores credenciados no fim de set/2026 (ANCORD); 60,6 milhões de investidores em 2025, 36% da população adulta, e 107,7 milhões ainda não investem (ANBIMA/Datafolha). Mercado grande, confiança escassa. <b>Lacuna explícita:</b> não há fonte pública confiável para conversão média de funil, clientes por assessor, NPS médio ou captação mediana no Brasil — meça o seu funil desde o dia 1.</p>
+      <p><b>Nicho:</b> acesso real, dor financeira específica, capacidade de investir, tamanho suficiente e assunto que você aguenta por 10 anos. Validação em 90 dias: 30 conversas de descoberta, 10 propostas, conversão e ticket medidos. Nicho é foco, não recusa de atender fora dele no início.</p>
+      <p><b>Qualificação de ticket (as 70 vagas):</b> patrimônio total (inclusive fora da casa), capacidade de aporte e potencial de share of wallet. Cliente que entra pequeno mas tem patrimônio fora e potencial de consolidação vale a vaga; cliente sem potencial ocupa vaga escassa. Crescer o ticket dos atuais: aportes programados, consolidação por decisão do cliente, revisão de share of wallet, indicações de perfil semelhante ou maior. Sem descartar cliente menor de forma antiética ou fora das regras da casa.</p>
+      <ul>
+        <li><b>Rede pessoal:</b> 200 nomes, abordagem de ajuda, não de venda — “posso te mostrar em 20 min como funciona, sem compromisso? Se não fizer sentido, você me indica quem faria?”</li>
+        <li><b>Indicações:</b> torne-se referível antes de pedir. Frase única quando o cliente agradece, agradecer em 24h e reportar o desfecho a quem indicou, sem quebrar sigilo.</li>
+        <li><b>Centros de influência:</b> contadores, advogados, seguros, imobiliárias de alto padrão, RH do nicho. Entregue primeiro. Nunca pague por captação fora das regras.</li>
+        <li><b>Cadência:</b> bloco diário de prospecção (ex.: 90 min) vence maratona semanal. Meça contato → reunião → proposta → cliente → primeira captação → segunda captação.</li>
+        <li><b>Primeira reunião (45–60 min):</b> descoberta, como você é remunerado, limites legais, suitability, próximos passos com data. Não recomende produto sem perfil completo.</li>
+        <li><b>Aliciamento:</b> não use base de casa anterior, não difame a casa anterior, documente a origem de quem procura você e siga contrato e compliance. Na dúvida, pergunte antes.</li>
+      </ul>
+      <p class="src">Fontes: <a href="https://www.anbima.com.br/pt_br/noticias/anbima-lanca-a-nona-edicao-do-raio-x-do-investidor-brasileiro-36-da-populacao-aplica-em-produtos-financeiros.htm" target="_blank" rel="noreferrer">ANBIMA — Raio X do Investidor</a> · <a href="https://www.kitces.com/blog/steve-wershing-client-driven-practice-stop-asking-referrals-strike-it-niche-to-improve-referrability-index/" target="_blank" rel="noreferrer">Kitces — nicho e indicações</a> · <a href="https://fatorialinvest.com.br/artigos/perguntas-carreira-assessor-de-investimentos/" target="_blank" rel="noreferrer">Números ANCORD/AAWZ via Fatorial</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Cliente de elite — processo de atendimento</summary>
+    <div class="body">
+      <p>Padronize o que o cliente vive, personalize o que ele decide:</p>
+      <ul>
+        <li><b>Descoberta/KYC:</b> família, objetivos com valor e data, fluxo de caixa, dívidas, proteções, patrimônio total, comportamento em quedas passadas.</li>
+        <li><b>Planejamento e IPS:</b> política escrita por objetivo — alocação-alvo, bandas, liquidez mínima, proibições, critério de mudança. IPS assinado transforma pânico futuro em conversa sobre um combinado prévio.</li>
+        <li><b>Implementação:</b> menor custo total adequado, diversificação real, tributação considerada, recomendação registrada com fundamento.</li>
+        <li><b>Revisão periódica:</b> segmentação por complexidade (A trimestral, B semestral, C anual) e SLA de resposta. Revisão é de vida e plano, não só de rentabilidade.</li>
+        <li><b>Crise:</b> roteiro pronto antes — contato proativo em 24–48h, contexto sem promessa, o que o plano previa, opções e consequências, decisão registrada. Silêncio em crise é o maior gerador de churn evitável.</li>
+        <li><b>Relatório de uma página:</b> patrimônio, aportes/resgates, rentabilidade vs. referência adequada ao risco, custos, progresso por objetivo, próximos passos.</li>
+        <li><b>NPS e retenção:</b> pesquisar após onboarding e anualmente, ligar para detratores em 48h, fechar o loop. Expansão vem de resolver o próximo problema do cliente, nunca de empurrar a campanha.</li>
+      </ul>
+      <p><span class="tag bm">Benchmark</span> RIAs americanos no estudo Schwab mantêm <b>97% de retenção</b> há uma década, com persona, proposta de valor e segmentação documentadas. Modelo e regulação diferem do Brasil: teto de aspiração de processo, não comparação direta.</p>
+      <p class="src">Fonte: <a href="https://advisorservices.schwab.com/insights-hub/perspectives/ria-benchmarking-study-2025" target="_blank" rel="noreferrer">Schwab RIA Benchmarking 2025</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Negócio e liderança</summary>
+    <div class="body">
+      <ul>
+        <li><b>Economia da carteira:</b> receita ≈ AuC × ROA. Acompanhe sua “P&amp;L sombra”: AuC, captação líquida, ROA, receita por cliente, horas por cliente, concentração dos 5 maiores e % de receita recorrente. Com 70 vagas, receita por vaga é o número que manda.</li>
+        <li><b>Custo de servir:</b> cliente pequeno com demanda alta destrói margem e energia. Modelo por segmento, sem abandonar ninguém sem transição digna.</li>
+        <li><b>Liderar/virar sócio:</b> quando houver carteira retida, processo documentado e capacidade de formar outros — não por tempo de casa. Sociedade exige due diligence: valuation, governança, saída, não concorrência.</li>
+        <li><b>Equipe:</b> primeiro assistente/SDR antes de “mais um assessor”; playbooks escritos; reunião semanal de pipeline e de casos.</li>
+        <li><b>CRM e IA:</b> CRM é a memória da firma. IA para transcrição, resumo e rascunho, sempre com revisão humana, sigilo (LGPD) e sem dado identificável de cliente em ferramenta não aprovada pela casa.</li>
+        <li><b>Marca pessoal com compliance:</b> nicho + problema + método + prova. Nenhum superlativo sem comprovação. Autoridade é consistência útil por anos.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>Referência global</summary>
+    <div class="body">
+      <ul>
+        <li><b>Inglês fluente de trabalho:</b> B2 funcional nos anos 1–2, C1 nos anos 3–5, publicar e palestrar em inglês depois.</li>
+        <li><b>Credencial global:</b> CFP® é a linguagem do planejamento (236.300 profissionais em 29 territórios no fim de 2025, FPSB; Brasil com 11.425); CFA é a do investimento institucional. Um dos dois, bem usado, vale mais que cinco selos locais.</li>
+        <li><b>Comunidades:</b> Planejar/FPSB, CFA Society Brazil, FPA. Contribuir com estudo de caso brasileiro — juros altos, tributação, previdência — é diferencial, não desvantagem.</li>
+        <li><b>Offshore dentro da lei:</b> residência fiscal, Lei 14.754/2023, declaração de capitais e limites da licença brasileira. Assessor brasileiro não vira advisor regulado lá fora por ter cliente lá: parceria com profissional licenciado e tributarista internacional.</li>
+        <li><b>Padrão das trajetórias duradouras</b> (Kitces, Carl Richards e equivalentes brasileiros): credencial, nicho claro, publicação regular por mais de uma década, comunidade e reputação de ética. AuC é consequência tardia. Desconfie de história sem fracasso, custo e tempo.</li>
+      </ul>
+      <p class="src">Fonte: <a href="https://fpsb.org/news/global-cfp-professional-community-reaches-over-236000-as-profession-advances-worldwide/" target="_blank" rel="noreferrer">FPSB — comunidade CFP® global 2025</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Scorecard mensal — definição de cada métrica</summary>
+    <div class="body">
+      <div class="tbl"><table>
+        <tr><th>Métrica</th><th>Definição</th><th>Boa leitura</th></tr>
+        <tr><td><b>Clientes / vagas</b></td><td>Clientes ativos sobre o teto de 70; vagas restantes</td><td>Encher devagar e bem vale mais que encher rápido</td></tr>
+        <tr><td><b>Ticket médio</b></td><td>AuC ÷ clientes ativos</td><td>A métrica central das 70 vagas: precisa subir</td></tr>
+        <tr><td><b>Captação líquida (NNM)</b></td><td>Entradas − saídas, excluindo rentabilidade; e NNM ÷ AuC inicial</td><td>Separa captação de mercado em alta</td></tr>
+        <tr><td><b>Captação por novo cliente</b></td><td>Captação de clientes novos ÷ número de clientes novos</td><td>Qualidade da entrada, não só quantidade</td></tr>
+        <tr><td><b>Retenção 12m</b></td><td>Clientes ativos no fim ÷ início do período</td><td>Benchmark EUA 97% a.a. (Schwab); Brasil sem série confiável</td></tr>
+        <tr><td><b>Adequação</b></td><td>% recomendações com suitability atualizado; divergências perfil × produto</td><td>Zero divergência sem termo formal é a única meta</td></tr>
+        <tr><td><b>Plano vigente</b></td><td>% clientes com plano/IPS e revisão em dia</td><td>Processo que sustenta retenção</td></tr>
+        <tr><td><b>NPS e indicações</b></td><td>Promotores % − detratores %; % clientes que indicam ≥1 pessoa/ano</td><td>NPS sem ação corretiva é vaidade</td></tr>
+        <tr><td><b>Receita e ROA</b></td><td>Receita da carteira; ROA = receita ÷ AuC</td><td>Benchmark setorial ~0,40% a.a. (AAWZ, média distorcida)</td></tr>
+        <tr><td><b>Concentração</b></td><td>% do AuC nos 5 maiores clientes</td><td>Ticket alto sem depender de poucos nomes</td></tr>
+        <tr><td><b>Funil</b></td><td>Conversão contato → reunião → proposta → cliente</td><td>Sem benchmark brasileiro confiável: meça o seu</td></tr>
+        <tr><td><b>Compliance</b></td><td>Ocorrências; materiais aprovados antes de publicar</td><td>Meta zero ocorrência grave</td></tr>
+        <tr><td><b>Saúde</b></td><td>Sono médio, treinos na semana</td><td>Mesmo peso das métricas financeiras</td></tr>
+      </table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Armadilhas que encerram carreiras</summary>
+    <div class="body">
+      <div class="callout danger"><p>Senha ou procuração de cliente · promessa de rentabilidade · recomendação fora do perfil · análise de ativo sem credenciamento · esconder remuneração ou conflito · usar base alheia · girar carteira para gerar receita · concentrar em produto ilíquido por comissão · derivativo especulativo para conservador · publicar sem compliance · dever PEC ou atualização anual · endividar-se contando com repasse futuro · trocar de casa sem ler não concorrência e destino dos clientes.</p></div>
+      <p><b>Burnout (OMS/CID-11):</b> exaustão, distanciamento/cinismo e queda de eficácia por estresse crônico mal gerenciado. Sinais: sono curto recorrente, acordar exausto, cinismo com clientes, erros bobos em ordens, abandonar treino e vida social. Resposta: reduzir carga, falar com o gestor, procurar profissional de saúde — não “aguentar até a meta”. Adultos precisam de pelo menos 7h de sono (CDC).</p>
+      <p class="src">Fonte: <a href="https://www.cdc.gov/sleep/about/index.html?6cb92309_page=32&92360e46_page=2" target="_blank" rel="noreferrer">CDC — sono de adultos</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Fontes e lacunas do estudo</summary>
+    <div class="body">
+      <p><b>Lacunas explícitas:</b> nenhum dado interno da EQI foi pesquisado ou presumido — metas, remuneração e carteira inicial se calibram com a gestão e o compliance da casa. Sem fonte pública confiável para conversão de funil, clientes por assessor, NPS médio e captação mediana no Brasil. Custos de provas são de tabelas de 2026 citadas por fontes secundárias. Vanguard/Morningstar são modelos hipotéticos de outros mercados. Normas devem ser conferidas no texto consolidado da CVM antes de decisão jurídica.</p>
+      <p class="src">
+        <a href="http://WWW.CVM.GOV.BR/legislacao/resolucoes/resol178.html" target="_blank" rel="noreferrer">CVM Res. 178</a> ·
+        <a href="https://conteudo.cvm.gov.br/export/sites/cvm/legislacao/resolucoes/anexos/001/resol030consolid.pdf" target="_blank" rel="noreferrer">CVM Res. 30</a> ·
+        <a href="https://anbimaedu.com.br/certificacoes" target="_blank" rel="noreferrer">ANBIMA Edu</a> ·
+        <a href="https://www.anbima.com.br/pt_br/noticias/anbima-lanca-a-nona-edicao-do-raio-x-do-investidor-brasileiro-36-da-populacao-aplica-em-produtos-financeiros.htm" target="_blank" rel="noreferrer">ANBIMA Raio X</a> ·
+        <a href="https://advisors.vanguard.com/content/dam/fas/pdfs/IARCQAA.pdf" target="_blank" rel="noreferrer">Vanguard Advisor's Alpha</a> ·
+        <a href="https://advisorservices.schwab.com/insights-hub/perspectives/ria-benchmarking-study-2025" target="_blank" rel="noreferrer">Schwab RIA Benchmarking</a> ·
+        <a href="https://fpsb.org/news/global-cfp-professional-community-reaches-over-236000-as-profession-advances-worldwide/" target="_blank" rel="noreferrer">FPSB</a> ·
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14754.htm" target="_blank" rel="noreferrer">Lei 14.754/2023</a>
+      </p>
+    </div>
+  </details>
 </section>
-<footer>Força sem agressividade, ambição sem autodestruição, disciplina sem crueldade consigo mesmo.</footer>
-</div><script>
-const $=s=>document.querySelector(s);
-function daysTo(d){const t=new Date();t.setHours(0,0,0,0);return Math.max(0,Math.round((new Date(d+'T00:00:00')-t)/864e5))}
-$('#dProva').textContent=daysTo('2026-12-21');$('#dEqI').textContent=daysTo('2027-01-11');
-const PHASES=[['Fundação','Certificação C-Pro R, admissão completa e base técnica sólida: produtos, portfólio e atendimento impecável.'],
-['Assessor confiável','Primeiros clientes bem atendidos, rotina comercial consistente e reputação de quem entrega.'],
-['Máquina de captação','Prospecção, indicações e conteúdo funcionando toda semana, com números acompanhados.'],
-['Elite nacional','Carteira relevante, especialização reconhecida e presença como referência no país.'],
-['Referência global','Método, marca e resultados que atravessam fronteiras.']];
-const MISSIONS=['Passar na prova C-Pro R (21/12/2026)','Entrar na EQI (11/01/2027)','Dominar a prateleira de produtos e a montagem de portfólio','Fechar os primeiros 10 clientes','Criar rotina semanal de prospecção e indicações','Publicar conteúdo de educação financeira toda semana','Atingir a primeira meta de captação','Ser reconhecido entre os melhores da casa'];
-const store=JSON.parse(localStorage.getItem('alpha-assessor')||'{}');store.missions=store.missions||{};store.metrics=store.metrics||{};
-function save(){localStorage.setItem('alpha-assessor',JSON.stringify(store));render()}
-function render(){
-$('#phases').innerHTML=PHASES.map((p,i)=>'<div class="phase"><div class="num">'+(i+1)+'</div><div><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div></div>').join('');
-$('#missions').innerHTML=MISSIONS.map((m,i)=>'<label class="mission '+(store.missions[i]?'done':'')+'"><input type="checkbox" data-m="'+i+'" '+(store.missions[i]?'checked':'')+'><span>'+m+'</span></label>').join('');
-document.querySelectorAll('[data-m]').forEach(c=>c.onchange=()=>{store.missions[c.dataset.m]=c.checked;save()});
-const done=MISSIONS.filter((_,i)=>store.missions[i]).length,pct=Math.round(done/MISSIONS.length*100);
-$('#xp').textContent=pct+'%';$('#bar').style.width=pct+'%';}
-document.querySelectorAll('[data-k]').forEach(inp=>{inp.value=store.metrics[inp.dataset.k]||'';inp.oninput=()=>{store.metrics[inp.dataset.k]=inp.value;localStorage.setItem('alpha-assessor',JSON.stringify(store))}});
-render();
-</script></body></html>
+
+<!-- ============ PESSOAS & CONFIANÇA ============ -->
+<section class="tab" id="tab-pessoas">
+  <h2>Pessoas &amp; Confiança</h2>
+  <p class="lead">Conhecimento a adquirir, lugares para se conectar com pessoas de alto ticket e como melhorar como pessoa para que confiem em você não só como profissional, mas como pessoa — sem manipulação. Potencial de ticket por ambiente é avaliação qualitativa de quem frequenta, não dado medido nem promessa de cliente. Custos não confirmados devem ser reconfirmados na fonte oficial antes de qualquer inscrição.</p>
+
+  <div class="grid">
+    <div class="card"><span class="tag rec">Pilar 1</span><h3>Capacidade</h3><p>Você sabe? Currículo técnico, certificação na ordem certa e artefato prático por bloco de estudo. Competência demonstrável vence carisma.</p></div>
+    <div class="card"><span class="tag rec">Pilar 2</span><h3>Benevolência</h3><p>Você está do meu lado ou do produto? É o componente mais lento da confiança: ajudar antes de pedir, repetidamente, sem cobrar.</p></div>
+    <div class="card"><span class="tag rec">Pilar 3</span><h3>Integridade</h3><p>Você faz o que diz quando ninguém vê? Micro-promessa cumprida, erro admitido rápido, remuneração explicada, palavra mantida em crise.</p></div>
+  </div>
+  <p class="src">Modelo ABI de confiança — Mayer, Davis &amp; Schoorman (1995): <a href="https://www.tandfonline.com/doi/full/10.1080/21515581.2024.2388659" target="_blank" rel="noreferrer">revisão do modelo</a>. Amizade adulta leva cerca de 50h (amigo casual), 90h (amigo) e 200h+ (amigo próximo) de tempo compartilhado — Hall (2019), ordem de grandeza, não cronômetro: <a href="https://phys.org/news/2018-03-reveals-hours-friend.html?deviceType=mobile" target="_blank" rel="noreferrer">estudo das horas de amizade</a>.</p>
+
+  <div class="callout"><p><b>Presença repetida nos mesmos 3 ambientes:</b> treino matinal, fé/serviço e uma comunidade profissional — por 12 meses. Quem troca de ambiente toda semana nunca acumula horas com as mesmas pessoas. Evento único não cria amigo; 2h por semana com o mesmo grupo são ~100h por ano.</p></div>
+
+  <details open>
+    <summary>Currículo de conhecimento por fase</summary>
+    <div class="body">
+      <div class="tbl"><table>
+        <tr><th>Fase</th><th>Pergunta do cliente</th><th>Nível esperado</th></tr>
+        <tr><td><b>0 — Fundação</b> (até a EQI)</td><td>“Ele é credenciado e não vai me envergonhar?”</td><td>C-Pro R, suitability, produtos básicos, conduta</td></tr>
+        <tr><td><b>1 — Sobrevivência boa</b> (2027)</td><td>“Ele entende minha vida e não vende produto?”</td><td>Planejamento pessoal, renda fixa/crédito, fundos, previdência, tributário básico</td></tr>
+        <tr><td><b>2 — Profissional</b> (anos 2–3)</td><td>“Ele enxerga o que meu gerente não enxerga?”</td><td>Carteira como sistema, FIIs, valuation básico, proteção, seguros, crédito, empresa do cliente</td></tr>
+        <tr><td><b>3 — Conselheiro</b> (anos 4–6)</td><td>“Ele senta à mesa com meu contador/advogado?”</td><td>Sucessão, offshore, alternativos, M&amp;A/liquidez, CFP®</td></tr>
+        <tr><td><b>4 — Referência</b> (ano 7+)</td><td>“Ele é a primeira ligação?”</td><td>Family office lite, governança familiar, rede de especialistas, reputação pública</td></tr>
+      </table></div>
+      <p><b>Regra de estudo:</b> 1 bloco técnico por trimestre + 1 livro humano por mês + inglês diário curto. Cada bloco termina com artefato prático — planilha, one-pager, simulação, roteiro de conversa. Conhecimento sem artefato não vira confiança. Marque os blocos concluídos:</p>
+      <h3>Técnico-financeiro</h3>
+      <label class="chk"><input type="checkbox" data-check="con-macro"><span><b>Macro aplicada</b> — Mankiw, Blanchard, Mishkin; fontes primárias BCB/IBGE/Tesouro. Prova: one-pager mensal “o que mudou e o que não muda na sua carteira”</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-credito"><span><b>Renda fixa e crédito</b> — Fabozzi; Assaf Neto. Prova: cenário de saída antecipada antes da compra, nunca vender só taxa</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-fundos"><span><b>Fundos e multimercado</b> — Bernstein, Swensen, Res. CVM 175. Prova: comparativo com custo total, pior janela e “para quem não serve”</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-valuation"><span><b>Ações e valuation</b> — Graham, Damodaran, cartas de Buffett. Prova: premissas explícitas e o que quebraria a tese</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-fii"><span><b>FIIs e imobiliário</b> — relatórios gerenciais, FipeZAP. Prova: conta completa vs. imóvel físico e vs. Tesouro IPCA+</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-hedge"><span><b>Derivativos e proteção</b> — Hull, Taleb com leitura crítica. Prova: hedge simulado com custo explícito</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-prev"><span><b>Previdência</b> — PGBL/VGBL, portabilidade, fase de renda, sucessão. Prova: simulação com o IR real do cliente</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-trib"><span><b>Tributação PF/empresa</b> — Lei 14.754/2023, IN RFB; limite: chamar contador/tributarista. Prova: mapa tributário anual</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-sucessao"><span><b>Sucessão e seguros</b> — ITCMD, holding, usufruto; limite: chamar advogado. Prova: checklist sucessório + liquidez do inventário</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-offshore"><span><b>Câmbio, offshore e alternativos</b> — Ilmanen, Bernstein; teste de iliquidez por escrito antes de alocar</span></label>
+      <h3>Negócios e mundo real</h3>
+      <label class="chk"><input type="checkbox" data-check="con-contab"><span><b>Contabilidade e balanços</b> — Marion, Assaf Neto. Prova: 1 balanço real analisado por mês, em 1 página</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-ma"><span><b>Valuation e M&amp;A</b> — Damodaran, Koller (McKinsey), Rosenbaum &amp; Pearl. Liquidez é o maior evento financeiro do empresário</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-agro"><span><b>Agronegócio</b> — CEPEA/ESALQ, FGV Agro, crédito rural, hedge, sucessão rural. Prova: mapa da safra do cliente</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-tech"><span><b>Tecnologia e IA</b> — linguagem de founder, SaaS/marketplace, IA sem hype e com limites</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-historia"><span><b>História econômica e crises</b> — Kindleberger, Reinhart &amp; Rogoff, Galbraith, Ferguson, Acemoglu</span></label>
+      <h3>Habilidades humanas e caráter</h3>
+      <label class="chk"><input type="checkbox" data-check="con-escuta"><span><b>Escuta e perguntas</b> — perguntas de follow-up geram simpatia (Huang et al., 2017); Brooks, <i>Talk</i>; Voss, negociação</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-influencia"><span><b>Influência ética</b> — Cialdini para entender e se defender; urgência falsa com cliente é proibida</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-julgamento"><span><b>Julgamento e vieses</b> — Kahneman, <i>Rápido e Devagar</i> e <i>Ruído</i>, com ressalvas de replicação</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-generosidade"><span><b>Generosidade com limite</b> — Grant, <i>Dar e Receber</i>: ajudar escolhendo onde, sem auto-sacrifício</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-oratoria"><span><b>Oratória, escrita e apresentação</b> — Heath, Duarte, Zinsser; e-mail de 5 linhas, one-pager claro</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-etiqueta"><span><b>Etiqueta, cultura e inglês</b> — mesa e vinho sem fingimento, repertório genuíno, inglês de negócios até fluência</span></label>
+      <label class="chk"><input type="checkbox" data-check="con-carater"><span><b>Caráter e vida coerente</b> — finanças pessoais exemplares, fé como fim em si, reputação digital limpa, saúde e sono protegidos</span></label>
+      <p class="src">Fontes: <a href="https://psycnet.apa.org/record/2017-18566-001" target="_blank" rel="noreferrer">Huang et al. — perguntas e simpatia</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14754.htm" target="_blank" rel="noreferrer">Lei 14.754/2023</a> · <a href="https://concursosfcc.com.br/concursos/plane326/edital_exames_2026.pdf" target="_blank" rel="noreferrer">Edital CFP® 2026</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Mapa de lugares e comunidades — Ano 1 (pouco dinheiro, muita presença)</summary>
+    <div class="body">
+      <p>Meta do ano 1: ser conhecido pelo nome em 3 ambientes, não superficialmente em 30.</p>
+      <div class="tbl"><table>
+        <tr><th>Lugar</th><th>Quem frequenta</th><th>Entrada / custo</th><th>Frequência</th><th>Potencial*</th><th>Etiqueta</th></tr>
+        <tr><td><b>Corrida — grupo matinal fixo</b> (Ibirapuera, USP, Villa-Lobos)</td><td>Profissionais disciplinados de vários níveis</td><td>Grupos gratuitos existem; assessoria acessível a partir de valores públicos variados — confirmar</td><td>3×/semana, mesmo grupo</td><td>Médio-alto</td><td>Treinar de verdade; conversa no café pós-treino</td></tr>
+        <tr><td><b>Boxe / musculação</b></td><td>Profissionais do bairro e da Faria Lima</td><td>Mensalidade comum; planos de plataforma variam — confirmar</td><td>2–4×/semana</td><td>Médio</td><td>Força sem agressividade; fone no ouvido = não abordar</td></tr>
+        <tr><td><b>Igreja e serviço/voluntariado</b></td><td>Comunidade de fé e famílias</td><td>Presença e serviço, custo zero</td><td>Semanal</td><td>Não medir ticket</td><td><b>Nunca prospectar em culto, luto ou aconselhamento</b></td></tr>
+        <tr><td><b>Eventos do setor</b> (ANBIMA, B3, ANCORD, gestoras)</td><td>Assessores, gestores, especialistas</td><td>Muitos gratuitos ou baratos para credenciados — confirmar</td><td>1–2/mês</td><td>Médio (pares)</td><td>Não caçar cliente de colega; coletar conhecimento e parceiros</td></tr>
+        <tr><td><b>ACSP distrital</b></td><td>Empresários, contadores, advogados</td><td>Eventos por distrital; custo de associação não confirmado — confirmar na fonte oficial</td><td>2×/mês, uma distrital só</td><td>Médio-alto</td><td>Não transformar toda conversa em pitch</td></tr>
+        <tr><td><b>Toastmasters</b> (português e inglês)</td><td>Profissionais treinando oratória</td><td>Convidado grátis; membro pagante, valor não confirmado</td><td>Quinzenal</td><td>Baixo-médio (habilidade)</td><td>Ambiente de prática, não de venda</td></tr>
+        <tr><td><b>LinkedIn educativo</b></td><td>Mercado inteiro</td><td>Grátis</td><td>Até 2 posts/semana</td><td>Médio (laços fracos)</td><td>Sem promessa, sem análise de ativo, identificar intermediário/ouvidoria</td></tr>
+        <tr><td><b>Agrishow</b> (Ribeirão Preto)</td><td>Produtores, cooperativas, indústria agro</td><td>Ingresso oficial 2026 citado: R$ 85/dia (2º lote)</td><td>1×/ano</td><td>Alto no agro</td><td>Agendar conversas; não abordar no estande alheio</td></tr>
+      </table></div>
+      <p class="src">*Potencial qualitativo. Fontes: <a href="https://www.agrishow.com.br/imprensa/releases/a-forca-de-nossas-raizes-tema-da-31-edicao-da-agrishow/" target="_blank" rel="noreferrer">Agrishow oficial</a> · <a href="https://acsp.com.br/eventos/e/3509" target="_blank" rel="noreferrer">ACSP eventos</a> · <a href="https://cadencer.com/pt/guias/grupos-de-corrida-sao-paulo" target="_blank" rel="noreferrer">Grupos de corrida SP</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Mapa de lugares — Anos 2–4 (renda crescendo)</summary>
+    <div class="body">
+      <div class="tbl"><table>
+        <tr><th>Lugar</th><th>Quem frequenta</th><th>Entrada / custo</th><th>Frequência</th><th>Potencial*</th><th>Etiqueta</th></tr>
+        <tr><td><b>Assessoria esportiva premium matinal</b></td><td>Profissionais com renda e disciplina</td><td>Exemplos públicos até ~R$ 620/mês presencial premium — confirmar</td><td>3×/semana 6h</td><td>Médio-alto</td><td>Constância vale mais que performance</td></tr>
+        <tr><td><b>Tênis — aulas</b></td><td>Empresários e famílias</td><td>Aula avulsa antes de qualquer título</td><td>1×/semana</td><td>Médio-alto</td><td>Aprender por 1 ano antes de convidar alguém</td></tr>
+        <tr><td><b>Planejar / Congresso CFP®</b></td><td>Planejadores e lideranças</td><td>Inscrição paga; valor não confirmado — confirmar na fonte oficial</td><td>1×/ano + comunidade</td><td>Médio-alto (reputação)</td><td>Ir para aprender; sair cedo protege o sono</td></tr>
+        <tr><td><b>CFA Society Brazil</b></td><td>Charterholders e candidatos, gestores</td><td>Associação/eventos; custo não público nesta pesquisa</td><td>Mensal, como candidato sério</td><td>Médio (pares sêniores)</td><td>Não fingir credencial</td></tr>
+        <tr><td><b>Amcham e câmaras</b></td><td>Executivos e empresas</td><td>Associação empresarial; custo não público — confirmar</td><td>Via empresa/parceiro</td><td>Alto</td><td>Entrar com papel real, não solto</td></tr>
+        <tr><td><b>Hubs tech e agro</b> (eventos abertos)</td><td>Founders, corporates, produtores</td><td>Eventos abertos/inscrição</td><td>1×/mês com agenda prévia</td><td>Médio-alto</td><td>Founder pré-liquidez é relação de longo prazo</td></tr>
+        <tr><td><b>Sociedades de classe via parceiro</b> (médicos, advogados, contadores)</td><td>Profissionais liberais de alta renda</td><td>Como convidado/parceiro; custo varia</td><td>1×/mês</td><td>Alto</td><td>Parceria com contador/advogado vence prospecção direta</td></tr>
+        <tr><td><b>Curso curto Insper/FGV</b></td><td>Executivos</td><td>Valores variam — confirmar na fonte oficial</td><td>1 curso por fase</td><td>Alto (turma)</td><td>Turma certa na idade certa</td></tr>
+        <tr><td><b>Jantar pequeno mensal</b></td><td>4–6 pessoas escolhidas</td><td>Custo controlado, em casa ou restaurante simples</td><td>1×/mês</td><td>Profundidade</td><td>Conversa profunda, hora de acabar, sem pitch</td></tr>
+        <tr><td><b>Expert XP e festivais do setor</b></td><td>Público investidor amplo e assessores</td><td>Ingresso pago; valores de edição variam — confirmar na fonte oficial</td><td>1×/ano, se a casa apoiar</td><td>Médio (volume)</td><td>Festival não é relacionamento: 2 conversas boas valem mais que 50 cartões</td></tr>
+        <tr><td><b>Endeavor, Cubo e hubs tech</b></td><td>Founders com tração, corporates, investidores</td><td>Comunidades selecionadas; conteúdo e eventos abertos acessíveis</td><td>Conteúdo contínuo</td><td>Alto (indireto)</td><td>Não tentar furar comunidade fechada; aprender a linguagem de founder</td></tr>
+        <tr><td><b>Clubes criativos/sociais jovens</b></td><td>Criativos e executivos jovens</td><td>Anuidade reportada em fonte secundária — confirmar na fonte oficial</td><td>Só se frequentar de verdade</td><td>Médio</td><td>Status criativo não é cliente</td></tr>
+      </table></div>
+      <p class="src">Fontes: <a href="https://www.planejar.org.br/congresso-internacional/2026-programacao" target="_blank" rel="noreferrer">Congresso Planejar</a> · <a href="https://darwinlife.co/blog/melhores-assessorias-sao-paulo" target="_blank" rel="noreferrer">Assessorias de corrida SP</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Mapa de lugares — Elite nacional e global (ano 5+)</summary>
+    <div class="body">
+      <div class="tbl"><table>
+        <tr><th>Lugar</th><th>Quem frequenta</th><th>Entrada / custo</th><th>Potencial*</th><th>Etiqueta</th></tr>
+        <tr><td><b>MBA executivo Insper/FGV</b></td><td>Executivos experientes</td><td>Valores reportados dez/2026 ~R$ 94–97 mil — confirmar na fonte oficial</td><td>Alto (turma)</td><td>Só com caixa, experiência e graduação concluída</td></tr>
+        <tr><td><b>Clubes sociais paulistanos</b> (Paulistano, Pinheiros, Hebraica)</td><td>Famílias tradicionais</td><td>Reportado em 2024: de ~R$ 240 mil a ~R$ 770 mil para entrar, com indicações — não é tabela oficial atual</td><td>Alto</td><td><b>Não comprar status.</b> Ser convidado por anos; sócio um dia, sem dívida e por vida familiar/esportiva</td></tr>
+        <tr><td><b>Golfe</b></td><td>Elite empresarial</td><td>Reportado 2024: entrada na casa das centenas de milhares + mensalidade; convidado só com sócio</td><td>Alto</td><td>Aprender em escola acessível se gostar do esporte; não comprar entrada</td></tr>
+        <tr><td><b>Conferências globais</b> (FPA/FPSB, CFA Institute)</td><td>Planejadores e gestores do mundo</td><td>Inscrição + viagem em dólar — confirmar</td><td>Alto (reputação)</td><td>Só com inglês fluente e objetivo claro</td></tr>
+        <tr><td><b>Conselho e voluntariado</b> em ONG séria</td><td>Lideranças e filantropos</td><td>Convite por reputação</td><td>Profundidade</td><td>Servir de verdade; reputação é consequência</td></tr>
+        <tr><td><b>Mentoria de jovens assessores</b></td><td>Nova geração do setor</td><td>Tempo e método</td><td>Legado</td><td>Elite forma elite</td></tr>
+      </table></div>
+      <p class="src">Fontes: <a href="https://www.bloomberglinea.com/2024/02/26/brazils-elite-social-clubs-are-charging-us150000-for-new-memberships/" target="_blank" rel="noreferrer">Bloomberg Línea — clubes SP (2024)</a> · <a href="https://fazcapital.com.br/quanto-custa-ser-membro-de-um-clube-de-golfe-exclusivo-no-brasil/" target="_blank" rel="noreferrer">Custo de clube de golfe (reportado)</a> · <a href="https://www.insper.edu.br/pt/cursos/pos-graduacao/mba/mba-executivo" target="_blank" rel="noreferrer">Insper MBA Executivo</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Método conexão → confiança → amizade (sem manipulação)</summary>
+    <div class="body">
+      <ul>
+        <li><b>Presença repetida:</b> 3 ambientes fixos por 12 meses, cumprimentar pelo nome, chegar 10 min antes, ficar 15 min para o café. Pontualidade é integridade visível.</li>
+        <li><b>Generosidade antes de pedir:</b> conectar duas pessoas, mandar material específico para o problema dela, ajuda pequena e concreta, sem anúncio público e sem cobrar depois.</li>
+        <li><b>Memória social:</b> nome do cônjuge/filho, data importante, projeto, medo. Registrar só fato social apropriado — nunca segredo íntimo.</li>
+        <li><b>Follow-up elegante:</b> em 24–48h, mensagem curta e específica com convite concreto. Sem resposta = sem insistência.</li>
+        <li><b>Convites que cabem na vida:</b> café às 8h, treino sábado 7h, evento técnico de manhã. Convite bom tem hora de acabar e não exige gasto do convidado.</li>
+        <li><b>Conversa profunda sem interrogatório:</b> pergunta aberta + follow-up + revelar algo proporcional de si. Evitar patrimônio direto, fofoca e política como teste.</li>
+        <li><b>Falar do trabalho sem vender:</b> “Sou assessor na EQI, trabalho com poucas famílias e empresários, organizo investimentos, previdência e sucessão com especialistas quando precisa. Meu trabalho é evitar erro caro e manter o plano em crise.” Depois, voltar a perguntar da pessoa.</li>
+        <li><b>Indicação sem constranger:</b> só depois de valor entregue e com saída fácil. Nunca pedir lista de contatos.</li>
+        <li><b>Rejeição e gente mais rica/velha:</b> “não” é informação, não humilhação. Nem submissão nem arrogância: aluno respeitoso com coluna.</li>
+        <li><b>Reputação em anos:</b> cumprir micro-promessas, admitir erro rápido, não falar mal de concorrente, aparecer em momento difícil sem pauta comercial.</li>
+      </ul>
+      <p><span class="tag bm">Evidência</span> Laços moderadamente fracos trazem informação e oportunidade nova (Granovetter; Rajkumar et al., <i>Science</i> 2022, &gt;20 milhões de pessoas no LinkedIn): cultive muitos conhecidos respeitados em círculos diferentes, além dos poucos amigos profundos. Reciprocidade cobrada mata a amizade; ajuda com limite e escolha sustenta.</p>
+      <p class="src">Fontes: <a href="https://hbr.org/2022/12/which-connections-really-help-you-find-a-job?ab=hero-subleft-2" target="_blank" rel="noreferrer">HBR — laços que ajudam</a> · <a href="https://psycnet.apa.org/record/2017-18566-001" target="_blank" rel="noreferrer">Perguntas de follow-up e simpatia</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Limites amizade × cliente e CRM com privacidade</summary>
+    <div class="body">
+      <label class="chk"><input type="checkbox" data-check="lim-conflito"><span>Conflito declarado: como ganho e o que recebo por produto, explicado antes</span></label>
+      <label class="chk"><input type="checkbox" data-check="lim-presente"><span>Presentes pequenos e simbólicos, registrados se a casa exigir; nunca presente que compre decisão</span></label>
+      <label class="chk"><input type="checkbox" data-check="lim-emprestimo"><span>Não emprestar nem pedir emprestado a cliente ou prospect</span></label>
+      <label class="chk"><input type="checkbox" data-check="lim-segredo"><span>Segredo de amigo não vira argumento comercial; dado de cliente é sigilo profissional</span></label>
+      <label class="chk"><input type="checkbox" data-check="lim-naoamigo"><span>Não forçar amizade quando há dependência emocional, luto recente ou quando ela impediria dizer “não” a uma má decisão</span></label>
+      <label class="chk"><input type="checkbox" data-check="lim-familia"><span>Família e cônjuge incluídos no plano, nunca triangulados</span></label>
+      <p style="margin-top:12px"><b>CRM pessoal (LGPD):</b> registrar nome, contexto, família, interesses, projetos, datas, última conversa, ajuda dada/recebida e próximo passo. Não registrar segredo íntimo, dado sensível desnecessário ou patrimônio especulado. Coletar o mínimo, proteger com senha/MFA, não compartilhar lista, apagar quando a relação acabar. Para cliente e prospect, o CRM oficial da casa prevalece sobre qualquer planilha pessoal.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Plano semanal, metas de relacionamento e scorecard</summary>
+    <div class="body">
+      <div class="tbl"><table>
+        <tr><th>Quando</th><th>Bloco</th></tr>
+        <tr><td>Seg–sex cedo</td><td>Treino (musculação/corrida/boxe alternando) + luz do dia</td></tr>
+        <tr><td>2×/semana</td><td>Café de relacionamento de 45 min — conhecido novo ou relação existente</td></tr>
+        <tr><td>1–2 noites planejadas/semana</td><td>Network noturno em dias específicos, com sono deslocado e 7+ horas mantidas (ver aba Rotina)</td></tr>
+        <tr><td>Sábado manhã</td><td>Treino longo em grupo + café pós-treino</td></tr>
+        <tr><td>Quinzenal</td><td>Toastmasters, violão, família</td></tr>
+        <tr><td>Domingo</td><td>Igreja, família, descanso, revisão leve da semana</td></tr>
+        <tr><td>Mensal</td><td>1 jantar pequeno, 1 ajuda grande, revisão do CRM e do scorecard</td></tr>
+        <tr><td>Trimestral</td><td>1 evento maior (agro/tech/setor), balanço de relações e conhecimento</td></tr>
+      </table></div>
+      <div class="tbl"><table>
+        <tr><th>Fase</th><th>Conhecidos respeitados</th><th>Em cultivo</th><th>Amigos reais</th><th>Clientes</th></tr>
+        <tr><td>Ano 1</td><td>100</td><td>30</td><td>5–10</td><td>Base inicial, ticket menor aceitável</td></tr>
+        <tr><td>Anos 2–3</td><td>250</td><td>60</td><td>10–15</td><td>Crescer ticket e família</td></tr>
+        <tr><td>Anos 4–6</td><td>400</td><td>80–100</td><td>15–20</td><td>Aproximar do teto com qualidade</td></tr>
+        <tr><td>Ano 7+</td><td>Rede madura</td><td>100+</td><td>20</td><td>70 no máximo, indicação seletiva</td></tr>
+      </table></div>
+      <p class="src">Metas de planejamento pessoal, não dados de pesquisa — ajustar à realidade da casa e da vida.</p>
+      <h3>Scorecard de relacionamentos (mês atual)</h3>
+      <p>Salvo neste navegador. Meta de referência do ano 1 entre parênteses. Se um número subir destruindo sono, fé, família ou ética, ele está errado.</p>
+      <div class="grid">
+        <div>
+          <label class="f" for="rConexoes">Novas conexões qualificadas (meta 8–12)</label>
+          <input type="number" id="rConexoes" min="0" placeholder="0" data-save="rConexoes">
+          <label class="f" for="rConversas">Conversas profundas &gt;30 min (meta 6–8)</label>
+          <input type="number" id="rConversas" min="0" placeholder="0" data-save="rConversas">
+          <label class="f" for="rAjudas">Ajudas dadas (meta 8+)</label>
+          <input type="number" id="rAjudas" min="0" placeholder="0" data-save="rAjudas">
+        </div>
+        <div>
+          <label class="f" for="rIndDadas">Indicações dadas (meta 2–4)</label>
+          <input type="number" id="rIndDadas" min="0" placeholder="0" data-save="rIndDadas">
+          <label class="f" for="rIndRecebidas">Indicações recebidas (acompanhar, sem forçar)</label>
+          <input type="number" id="rIndRecebidas" min="0" placeholder="0" data-save="rIndRecebidas">
+          <label class="f" for="rReunioes">Reuniões comerciais legítimas</label>
+          <input type="number" id="rReunioes" min="0" placeholder="0" data-save="rReunioes">
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Checklist de 90 dias (a partir de 11/01/2027)</summary>
+    <div class="body">
+      <label class="chk"><input type="checkbox" data-check="d90-casa"><span>Confirmar com a casa: credenciamento/ANCORD, compliance de redes sociais, CRM oficial, política de presentes e eventos</span></label>
+      <label class="chk"><input type="checkbox" data-check="d90-ambientes"><span>Escolher 3 ambientes fixos e travar na agenda por 12 meses</span></label>
+      <label class="chk"><input type="checkbox" data-check="d90-crm"><span>Montar CRM pessoal mínimo e lista inicial de 100 relações existentes, sem pitch</span></label>
+      <label class="chk"><input type="checkbox" data-check="d90-posicionamento"><span>One-pager de posicionamento e frase de trabalho natural, sem vender</span></label>
+      <label class="chk"><input type="checkbox" data-check="d90-estudo"><span>Plano de estudo do trimestre 1 com artefato (ex.: mapa tributário de investimentos)</span></label>
+      <label class="chk"><input type="checkbox" data-check="d90-ingles"><span>Inglês 20 min/dia + Toastmasters em inglês quinzenal como convidado</span></label>
+      <label class="chk"><input type="checkbox" data-check="d90-financas"><span>Finanças pessoais exemplares: reserva, aporte automático, teto mensal de network</span></label>
+      <label class="chk"><input type="checkbox" data-check="d90-revisao"><span>Revisão mensal do scorecard, em dia e horário que protejam o sono</span></label>
+    </div>
+  </details>
+
+  <div class="callout danger"><p><b>O que evitar:</b> comprar status endividado · frequentar lugar só para caçar cliente · abordar em fé, luto, doença, família ou treino intenso · prometer rentabilidade · publicar recomendação de ativo como analista · pagar terceiro para prospectar sem avaliar a regra · beber para pertencer e destruir o dia seguinte · fingir repertório, paladar ou gosto que não tem.</p></div>
+</section>
+
+<!-- ============ ROTINA ============ -->
+<section class="tab" id="tab-rotina">
+  <h2>Rotina — sono regulável pelo objetivo</h2>
+  <p class="lead">Objetivo manda no horário, saúde manda no limite. A base protege o dia comum; dias específicos de network deslocam o sono sem cortar horas. Adultos precisam de 7+ horas de sono por noite (CDC).</p>
+
+  <div class="grid2">
+    <div class="card"><span class="tag of">Semana comum</span><h3>Rotina-base</h3>
+      <ul>
+        <li><b>5:30</b> acordar, luz e movimento</li>
+        <li><b>6h–7h</b> estudo profundo ou inglês (alternar)</li>
+        <li><b>7h–8h</b> treino, café, deslocamento</li>
+        <li><b>Manhã:</b> bloco de prospecção antes do e-mail; reuniões no meio do dia</li>
+        <li><b>Tarde:</b> propostas, onboarding, follow-up, CRM zerado ao fim do dia</li>
+        <li><b>21:00</b> telas guardadas · <b>21:30–21:45</b> na cama · <b>~22:00</b> dormindo</li>
+      </ul>
+      <p style="margin-top:8px">≈7h30 de sono. Estudo sustentável fora do trabalho: 6–8h/semana. Em véspera de prova, troca-se prospecção extra por estudo — nunca o sono.</p>
+    </div>
+    <div class="card"><span class="tag rec">Semana com evento</span><h3>1–2 noites planejadas</h3>
+      <ul>
+        <li>Network noturno concentrado em <b>dias específicos</b> escolhidos antes (ex.: quinta), não noites aleatórias</li>
+        <li>Horário de saída definido antes de entrar; evento escolhido pelas pessoas, não pelo status</li>
+        <li>Dormir mais tarde e <b>acordar mais tarde no dia seguinte</b>, mantendo 7+ horas</li>
+        <li>Dia seguinte mais leve: sem reunião crítica cedo, treino ajustado</li>
+        <li>Voltar à rotina-base no dia seguinte ao ajuste</li>
+        <li>Álcool mínimo ou zero: coerente com fé, treino e despertar cedo</li>
+      </ul>
+      <p style="margin-top:8px">Deslocar o horário, não cortar o sono de forma crônica. Exceção estratégica sim; rotina de dormir pouco, não.</p>
+    </div>
+  </div>
+
+  <h2>Semana de elite, sem autodestruição</h2>
+  <div class="grid">
+    <div class="card"><h3>Todo dia</h3><p>Bloco de prospecção · CRM zerado · inglês curto · treino ou movimento · sono protegido</p></div>
+    <div class="card"><h3>Toda semana</h3><p>1 bloco de conteúdo · 1 centro de influência · 1 revisão de pipeline e números (60 min) · meio dia livre de verdade</p></div>
+    <div class="card"><h3>Todo mês</h3><p>Scorecard de métricas e de relacionamentos · 1 jantar pequeno · 1 ajuda grande a alguém · revisão do plano</p></div>
+    <div class="card"><h3>Todo trimestre</h3><p>1 bloco técnico concluído com artefato · 1 evento maior · balanço de relações, conhecimento e saúde</p></div>
+  </div>
+
+  <div class="callout"><p><b>Força sem agressividade, ambição sem autodestruição, disciplina sem crueldade consigo mesmo</b> — e capacidade de amar sem perder a própria identidade. Descanso e juventude fazem parte do plano, não são prêmio depois dele.</p></div>
+  <p class="src">Fonte: <a href="https://www.cdc.gov/sleep/about/index.html?6cb92309_page=32&92360e46_page=2" target="_blank" rel="noreferrer">CDC — sono de adultos (7+ horas)</a></p>
+</section>
+
+<!-- ============ MEUS SITES ============ -->
+<section class="tab" id="tab-sites">
+  <h2>Meu ecossistema</h2>
+  <p class="lead">Quatro sites, um sistema: aprender, executar, sustentar e pensar em décadas.</p>
+  <div class="grid2">
+    <a class="card site" href="https://kauesn.github.io/evolucao-estudos/" target="_blank" rel="noreferrer"><h3>📚 NSL — Never Stop Learning</h3><p>Aprender: estudos da C-Pro R agora; depois C-Pro I, CFP® e inglês.</p></a>
+    <a class="card site" href="https://kauesn.github.io/alpha-assessor/" target="_blank" rel="noreferrer"><h3>📈 Alpha Assessor</h3><p>Executar: carreira, 70 vagas, ticket médio, clientes, confiança e reputação. Você está aqui.</p></a>
+    <a class="card site" href="https://kauesn.github.io/kaizen-level-up/" target="_blank" rel="noreferrer"><h3>🎯 Kaizen Level-Up</h3><p>Sustentar: metas, XP, rotina, saúde e finanças pessoais que bancam a disciplina.</p></a>
+    <a class="card site" href="https://kauesn.github.io/rumo-ao-bilhao/" target="_blank" rel="noreferrer"><h3>💰 Rumo ao US$ 1 Bilhão</h3><p>Longo prazo: equity e as rotas mais prováveis. A assessoria é motor de renda, reputação e escola comercial dessa jornada.</p></a>
+  </div>
+  <p class="src">Fluxo: NSL aprender → Alpha Assessor executar e captar com ética → Kaizen sustentar disciplina e finanças → Rumo ao bilhão pensar em equity e décadas.</p>
+</section>
+
+<footer>
+  Alpha Assessor — painel pessoal de evolução. Conteúdo educativo e de planejamento pessoal; não é recomendação de investimento nem promessa de rentabilidade.<br>
+  Estudos consultados em 15/12/2026 com fontes oficiais e benchmarks citados em cada seção. Confira normas e editais vigentes antes de decidir.<br>
+  Força sem agressividade · ambição sem autodestruição · disciplina sem crueldade consigo mesmo.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "alpha-assessor-completo-v1";
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ store = {}; }
+  store.checks = store.checks || {};
+  store.fields = store.fields || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+
+  // Contagens regressivas reais
+  function diasAte(iso){
+    var hoje = new Date(); hoje.setHours(0,0,0,0);
+    var alvo = new Date(iso + "T00:00:00");
+    return Math.round((alvo - hoje) / 86400000);
+  }
+  function setCd(id, iso){
+    var el = document.getElementById(id); if(!el) return;
+    var d = diasAte(iso);
+    el.textContent = d > 0 ? d : (d === 0 ? "Hoje" : "✓");
+    if(d <= 0) el.style.fontSize = "30px";
+  }
+  setCd("cdCpro", "2026-12-21");
+  setCd("cdEqi", "2027-01-11");
+
+  // Abas
+  var buttons = document.querySelectorAll("#tabs button");
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      buttons.forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      document.querySelectorAll("section.tab").forEach(function(s){ s.classList.remove("on"); });
+      var sec = document.getElementById("tab-" + btn.getAttribute("data-tab"));
+      if(sec) sec.classList.add("on");
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+  });
+
+  // Checkboxes salvos + progresso das missões
+  var boxes = document.querySelectorAll("input[type=checkbox][data-check]");
+  function progresso(){
+    var missoes = document.querySelectorAll("input.mission[data-check]");
+    var feitas = 0;
+    missoes.forEach(function(m){ if(m.checked) feitas++; });
+    var pct = missoes.length ? Math.round(feitas / missoes.length * 100) : 0;
+    var t1 = document.getElementById("progTxt");
+    var t2 = document.getElementById("progTxt2");
+    var bar = document.getElementById("progBar");
+    if(t1) t1.textContent = pct + "% das missões concluídas";
+    if(t2) t2.textContent = feitas + " de " + missoes.length + " missões concluídas (" + pct + "%)";
+    if(bar) bar.style.width = pct + "%";
+  }
+  boxes.forEach(function(box){
+    var id = box.getAttribute("data-check");
+    box.checked = !!store.checks[id];
+    var label = box.closest(".chk");
+    if(label) label.classList.toggle("done", box.checked);
+    box.addEventListener("change", function(){
+      store.checks[id] = box.checked;
+      if(label) label.classList.toggle("done", box.checked);
+      save(); progresso();
+    });
+  });
+  progresso();
+
+  // Campos salvos
+  var fields = document.querySelectorAll("[data-save]");
+  fields.forEach(function(f){
+    var id = f.getAttribute("data-save");
+    if(store.fields[id] !== undefined && store.fields[id] !== "") f.value = store.fields[id];
+    f.addEventListener("input", function(){
+      store.fields[id] = f.value;
+      save(); calc();
+    });
+  });
+
+  function num(id){
+    var el = document.getElementById(id);
+    if(!el) return 0;
+    var v = parseFloat(String(el.value).replace(",", "."));
+    return isNaN(v) ? 0 : v;
+  }
+  function brl(v){
+    if(v >= 1e9) return "R$ " + (v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:2}) + (v < 2e9 ? " bilhão" : " bilhões");
+    if(v >= 1e6) return "R$ " + (v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1}) + (v < 2e6 ? " milhão" : " milhões");
+    if(v >= 1e3) return "R$ " + (v/1e3).toLocaleString("pt-BR",{maximumFractionDigits:0}) + " mil";
+    return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+  }
+  function calc(){
+    // Calculadora das 70 vagas
+    var ticketAlvo = num("ticketAlvo");
+    var aucAlvo = document.getElementById("aucAlvo");
+    if(aucAlvo) aucAlvo.textContent = ticketAlvo > 0 ? brl(ticketAlvo * 70) : "—";
+    var meta = num("aucMeta");
+    var faltam = document.getElementById("faltamTxt");
+    if(faltam){
+      if(meta > 0 && ticketAlvo > 0){
+        var n = Math.ceil(meta / ticketAlvo);
+        faltam.innerHTML = "Para <b>" + brl(meta) + "</b> nesse ticket: <b>" + n + " clientes</b>" +
+          (n <= 70 ? " — cabem nas 70 vagas, sobrando " + (70 - n) + "." :
+                     " — <b>acima do teto de 70</b>. Nesse caso, quem precisa subir é o ticket: " + brl(meta/70) + " por cliente.");
+      } else {
+        faltam.textContent = "Preencha a meta para ver quantos clientes nesse ticket ela exige.";
+      }
+    }
+    // Métricas: vagas e ticket médio
+    var clientes = num("mClientes");
+    var auc = num("mAuc");
+    var vagas = document.getElementById("vagasOut");
+    var ticket = document.getElementById("ticketOut");
+    var alerta = document.getElementById("alerta70");
+    if(vagas){
+      vagas.textContent = clientes > 70 ? clientes + " clientes — acima do teto" :
+        Math.round(clientes) + "/70 ocupadas · " + (70 - Math.round(clientes)) + " livres";
+    }
+    if(ticket) ticket.textContent = (clientes > 0 && auc > 0) ? brl(auc / clientes) : "—";
+    if(alerta) alerta.style.display = clientes > 70 ? "block" : "none";
+  }
+  calc();
+})();
+</script>
+</body>
+</html>
