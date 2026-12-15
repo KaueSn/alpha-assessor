@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha Assessor — Rumo à Referência Global</title>
+<meta name="description" content="Painel pessoal: virar o melhor assessor de investimentos do país e depois referência global.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<style>
+:root{--bg:#0b0e13;--card:#141a22;--card2:#1a222d;--txt:#eef2f6;--mut:#9fb0c0;--acc:#f5c518;--acc2:#2ecc71;--line:#26313e}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;padding:20px 16px 60px}
+.wrap{max-width:980px;margin:0 auto}header{text-align:center;padding:28px 0 8px}
+h1{font-size:clamp(28px,6vw,44px)}h1 .a{color:var(--acc)}.sub{color:var(--mut);margin-top:8px}
+.count{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
+.cd{background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.cd .n{font-size:44px;font-weight:800;color:var(--acc)}.cd .l{color:var(--mut);font-size:14px;margin-top:4px}
+h2{font-size:22px;margin:34px 0 14px}.phases{display:grid;gap:12px}
+.phase{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:14px;padding:16px 18px;display:flex;gap:14px}
+.phase .num{font-size:26px;font-weight:800;color:var(--acc);min-width:36px}.phase p{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;color:var(--mut);font-size:13px;margin:10px 0 4px}
+input[type=number],input[type=text]{width:100%;background:#0e1319;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 12px;font-size:16px}
+.mission{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.mission input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc2)}
+.mission.done span{text-decoration:line-through;color:var(--mut)}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.site{display:block;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--txt);text-decoration:none;font-weight:700}
+.site small{display:block;color:var(--mut);font-weight:400;margin-top:4px}.site:hover{border-color:var(--acc)}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:44px}
+.bar{height:10px;background:#0e1319;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width .4s}
+</style></head><body><div class="wrap">
+<header><h1>📈 <span class="a">Alpha Assessor</span></h1>
+<p class="sub">Rumo à Referência Global — primeiro o melhor assessor do país, depois referência no mundo.</p></header>
+<section class="count">
+<div class="cd"><div class="n" id="dProva">–</div><div class="l">dias para a prova C-Pro R<br>21/12/2026</div></div>
+<div class="cd"><div class="n" id="dEqI">–</div><div class="l">dias para a entrada na EQI<br>11/01/2027</div></div>
+<div class="cd"><div class="n" id="xp">0%</div><div class="l">missões concluídas<div class="bar"><i id="bar"></i></div></div></div>
+</section>
+<h2>🗺️ As 5 fases</h2><section class="phases" id="phases"></section>
+<h2>🎯 Missões</h2><section class="card" id="missions"></section>
+<h2>📊 Minhas métricas <small style="color:var(--mut);font-size:13px">(editável, salva neste navegador)</small></h2>
+<section class="grid">
+<div class="card"><h3>Carteira</h3><label>Clientes ativos</label><input type="number" min="0" data-k="clientes">
+<label>AuC (R$)</label><input type="number" min="0" data-k="auc"><label>Captação do mês (R$)</label><input type="number" min="0" data-k="captacao"></div>
+<div class="card"><h3>Atividade comercial</h3><label>Reuniões na semana</label><input type="number" min="0" data-k="reunioes">
+<label>Novos contatos na semana</label><input type="number" min="0" data-k="contatos"><label>Indicações recebidas no mês</label><input type="number" min="0" data-k="indicacoes"></div>
+<div class="card"><h3>Estudos e reputação</h3><label>Horas de estudo na semana</label><input type="number" min="0" data-k="estudo">
+<label>Certificações</label><input type="text" data-k="certs" placeholder="Ex.: CPA, C-Pro R">
+<label>Meta do trimestre</label><input type="text" data-k="meta" placeholder="Escreva sua meta"></div>
+</section>
+<h2>🔗 Meus sites</h2><section class="sites">
+<a class="site" href="https://kauesn.github.io/evolucao-estudos/">📚 NSL — Never Stop Learning<small>Estudos C-Pro R</small></a>
+<a class="site" href="https://kauesn.github.io/kaizen-level-up/">🎯 Kaizen Level-Up<small>Metas, finanças e recompensas</small></a>
+<a class="site" href="https://muse.ai/s/meus-sites-acesso-rapido-xjxc6xx9xomnozl/stlArFunmQuXe0J5k9unRfFitoAM6_WMMFezQJWTeEQ">🧭 Meus Sites<small>Acesso rápido a tudo</small></a>
+</section>
+<footer>Força sem agressividade, ambição sem autodestruição, disciplina sem crueldade consigo mesmo.</footer>
+</div><script>
+const $=s=>document.querySelector(s);
+function daysTo(d){const t=new Date();t.setHours(0,0,0,0);return Math.max(0,Math.round((new Date(d+'T00:00:00')-t)/864e5))}
+$('#dProva').textContent=daysTo('2026-12-21');$('#dEqI').textContent=daysTo('2027-01-11');
+const PHASES=[['Fundação','Certificação C-Pro R, admissão completa e base técnica sólida: produtos, portfólio e atendimento impecável.'],
+['Assessor confiável','Primeiros clientes bem atendidos, rotina comercial consistente e reputação de quem entrega.'],
+['Máquina de captação','Prospecção, indicações e conteúdo funcionando toda semana, com números acompanhados.'],
+['Elite nacional','Carteira relevante, especialização reconhecida e presença como referência no país.'],
+['Referência global','Método, marca e resultados que atravessam fronteiras.']];
+const MISSIONS=['Passar na prova C-Pro R (21/12/2026)','Entrar na EQI (11/01/2027)','Dominar a prateleira de produtos e a montagem de portfólio','Fechar os primeiros 10 clientes','Criar rotina semanal de prospecção e indicações','Publicar conteúdo de educação financeira toda semana','Atingir a primeira meta de captação','Ser reconhecido entre os melhores da casa'];
+const store=JSON.parse(localStorage.getItem('alpha-assessor')||'{}');store.missions=store.missions||{};store.metrics=store.metrics||{};
+function save(){localStorage.setItem('alpha-assessor',JSON.stringify(store));render()}
+function render(){
+$('#phases').innerHTML=PHASES.map((p,i)=>'<div class="phase"><div class="num">'+(i+1)+'</div><div><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div></div>').join('');
+$('#missions').innerHTML=MISSIONS.map((m,i)=>'<label class="mission '+(store.missions[i]?'done':'')+'"><input type="checkbox" data-m="'+i+'" '+(store.missions[i]?'checked':'')+'><span>'+m+'</span></label>').join('');
+document.querySelectorAll('[data-m]').forEach(c=>c.onchange=()=>{store.missions[c.dataset.m]=c.checked;save()});
+const done=MISSIONS.filter((_,i)=>store.missions[i]).length,pct=Math.round(done/MISSIONS.length*100);
+$('#xp').textContent=pct+'%';$('#bar').style.width=pct+'%';}
+document.querySelectorAll('[data-k]').forEach(inp=>{inp.value=store.metrics[inp.dataset.k]||'';inp.oninput=()=>{store.metrics[inp.dataset.k]=inp.value;localStorage.setItem('alpha-assessor',JSON.stringify(store))}});
+render();
+</script></body></html>
